@@ -48,76 +48,65 @@ nav { font-size: 15px; color: #d9dce6; gap: 32px; font-weight: 500; }
 .github { gap: 9px; min-height: 44px; }
 .github svg, .launch svg, dialog svg { width: 21px; }
 .github::before { content: ""; border-left: var(--line); height: 16px; margin-right: 23px; }
+
 main {
   flex: 1;
   display: grid;
-  grid-template-columns: 42% 58%;
-  align-items: center;
-  padding: 10px 0 34px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(20px,2.4vw,42px);
+  align-content: center;
+  padding: 16px 0 32px;
 }
-.intro { padding-left: 3vw; z-index: 1; }
-.eyebrow {
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.experiment {
+  --accent: var(--mint);
+  --glow: #0d607344;
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: .21em;
-  color: var(--mint);
+  flex-direction: column;
+  justify-content: space-between;
+  border: var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%,var(--glow),transparent 68%), #0c0f18;
+  padding: clamp(26px,2.8vw,48px);
+  transition: border-color .3s, transform .3s;
 }
-.eyebrow::before { content: ""; width: 36px; height: 2px; background: currentColor; }
-h1 {
-  font-size: clamp(100px, min(12.4vw, 20vh), 205px);
-  line-height: 1.04;
-  letter-spacing: -.075em;
-  margin: .11em 0 .12em -.055em;
+.quantum { --accent: #c3a4ff; --glow: #5322b750; background-color: #100e1c; }
+.eyebrow {
+  display: flex; align-items: center; gap: 13px;
+  font-size: 12px; font-weight: 700; letter-spacing: .21em;
+  color: var(--accent);
 }
-h2 { font-size: clamp(24px, 2.05vw, 36px); margin: 0; letter-spacing: -.05em; }
-p { font-size: clamp(16px, 1.24vw, 20px); letter-spacing: -.025em; line-height: 1.72; color: #aeb3c2; margin: 16px 0 0; }
+.eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+.caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 1; }
+h2 { margin: 0; font-size: clamp(44px,4.9vw,84px); letter-spacing: -.065em; }
+p { margin: 8px 0 0; color: #bdc1d4; font-size: clamp(16px,1.2vw,21px); letter-spacing: -.04em; }
 .launch {
-  width: fit-content;
-  border-radius: 100px;
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: -.035em;
-  padding: 0 28px;
-  height: 60px;
-  background: var(--mint);
-  color: #041715;
-  gap: 32px;
-  margin-top: clamp(30px, 4.8vh, 52px);
+  justify-content: center; align-self: flex-end;
+  background: var(--accent); color: #090918; border-radius: 40px;
+  height: 50px; padding: 0 19px; gap: 14px;
+  font-size: 15px; font-weight: 650; letter-spacing: -.04em;
+  white-space: nowrap;
 }
-.launch:hover { background: #93ffef; box-shadow: 0 0 36px #67f8de30; }
 .launch svg, dialog svg { fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform .25s; }
-.launch:hover svg { transform: translate(2px,-2px); }
-
+.links { display: flex; gap: 24px; margin-top: 24px; font-weight: bold; color: var(--mint); }
+.links a:last-child { color: #c3a4ff; }
+@media (hover:hover) {
+  .experiment:hover { border-color: var(--accent); }
+  .experiment:hover .launch svg { transform: translate(2px,-2px); }
+}
 .scene {
   position: relative;
-  width: min(112%, calc(96vh - 62px), 925px);
-  aspect-ratio: 1.26;
-  justify-self: center;
+  isolation: isolate;
+  align-self: center;
   display: grid;
   place-items: center;
-  isolation: isolate;
-  border-radius: 50%;
+  width: min(108%, 60vh);
+  aspect-ratio: 1.26;
 }
-.scene::before, .scene::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-}
-.scene::before {
-  inset: -9% -14%;
-  mask-image: radial-gradient(ellipse, black 52%, transparent 71%);
-  background: radial-gradient(ellipse at 35% 55%, #014e6544, transparent 45%),
-              radial-gradient(ellipse at 69% 45%, #421b6f55, transparent 46%);
-}
-.scene::after {
-  inset: -6% -2%;
-  background-image: url(stars.svg);
-  background-size: 100% 100%;
-}
+.scene::after { content: ""; position: absolute; inset: -6% -2%; background: url(stars.svg) center / 100% 100%; z-index: -1; }
+#atom { position: absolute; width: 85%; height: auto; }
 .orbit {
   position: absolute;
   width: 100%;
@@ -163,61 +152,51 @@ dialog form { position: absolute; top: 14px; right: 14px; }
 dialog button { width: 44px; }
 dialog h2 { font-size: 26px; margin-top: 16px; }
 dialog p { font-size: 16px; }
-dialog .launch { margin-top: 26px; height: 50px; font-size: 15px; }
 
-@media (max-width: 920px) {
-  :root { --side: 5vw; }
-  .intro { padding-left: 1vw; }
-  main { grid-template-columns: 44% 56%; }
-  nav { gap: 20px; }
-  .github::before { margin-right: 11px; }
+@media(max-width:1100px) {
+  :root { --side: 4vw; }
+  .launch { font-size: 0; width: 50px; padding: 0; gap: 0; }
+  .launch svg { width: 24px; }
 }
-@media (max-aspect-ratio: 4/5), (max-width: 640px) and (orientation: portrait) {
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio: 4/5) {
   header { height: 76px; }
   .logo { font-size: 18px; gap: 5px; }
   .logo img { width: 34px; height: 34px; }
   nav { font-size: 13px; gap: 13px; }
   .github::before { margin-right: 4px; }
   .github span { display: none; }
-  main { display: flex; flex-direction: column-reverse; justify-content: center; padding: 0 0 32px; gap: 18px; }
-  .scene { width: min(110%, 51svh); }
-  .intro { text-align: center; padding: 0; }
-  .eyebrow { justify-content: center; font-size: 10px; gap: 10px; }
-  .eyebrow::before, .eyebrow::after { content: ""; width: 24px; height: 1px; background: currentColor; }
-  h1 { font-size: clamp(66px, 10.5svh, 114px); margin: .09em 0; }
-  h2 { font-size: 21px; }
-  p { font-size: 15px; margin-top: 10px; line-height: 1.6; }
-  .launch { margin: 24px auto 0; font-size: 16px; height: 52px; gap: 22px; }
-  footer { height: 58px; }
+  main { grid-template-columns: 1fr; padding: 6px 0 20px; gap: 16px; }
+  .experiment { padding: clamp(19px, 4vw, 34px); border-radius: 22px; }
+  .scene { width: min(100%, 34svh); margin: -10px 0 -20px; }
+  .eyebrow { font-size: 10px; gap: 8px; }
+  .eyebrow::before { width: 18px; }
+  h2 { font-size: clamp(36px,8vw,56px); }
+  p { font-size: 14px; margin-top: 3px; }
+  .launch { width: 44px; height: 44px; }
+  footer { height: 54px; }
   small { font-size: 10px; }
-  #motion { font-size: 12px; }
 }
-@media (max-height: 560px) and (orientation: landscape) {
-  header { height: 56px; }
+@media (orientation:landscape) and (max-height:600px) {
+  header { height: 52px; }
   .logo { font-size: 18px; }
-  .logo img { width: 32px; height: 32px; }
-  main { padding: 6px 0 16px; grid-template-columns: 46% 54%; }
+  .logo img { width: 34px; height: 34px; }
+  main { padding: 5px 0 10px; }
+  .experiment { padding: 16px; border-radius: 18px; }
+  .scene { width: min(98%, 56vh); margin: -12px 0 -22px; }
   .eyebrow { font-size: 10px; }
-  h1 { font-size: clamp(58px, 18vh, 90px); }
-  h2 { font-size: 19px; }
-  p { font-size: 14px; margin-top: 6px; line-height: 1.45; }
-  .launch { height: 44px; font-size: 14px; margin-top: 16px; padding: 0 20px; gap: 20px; }
-  footer { height: 48px; }
-  .scene { width: min(110%, calc(120vh - 146px)); }
-}
-@media (max-height: 710px) and (orientation: portrait) {
-  header { height: 60px; }
-  main { gap: 10px; padding-bottom: 18px; }
-  .scene { width: min(105%, 47svh); }
-  h1 { font-size: 10svh; }
-  h2 { font-size: 19px; }
-  p { font-size: 14px; margin-top: 6px; }
-  .launch { margin-top: 16px; height: 46px; }
+  h2 { font-size: 32px; }
+  p { font-size: 13px; margin-top: 3px; }
+  .launch { width: 38px; height: 38px; }
   footer { height: 48px; }
 }
-@media (max-height: 350px) and (orientation: landscape) {
-  header { height: 48px; }
-  main { padding: 0 0 5px; }
-  .launch { margin-top: 12px; }
-  footer { height: 44px; }
+@media(max-height:710px) and (orientation:portrait) {
+  header { height: 58px; }
+  .experiment { padding: 14px 18px; }
+  .scene { width: 31svh; margin-block: -6px -18px; }
+  footer { height: 46px; }
+  main { gap: 12px; padding: 2px 0 12px; }
+  h2 { font-size: 30px; }
+}
+@media(orientation:landscape) and (max-height:600px), (max-width:760px) and (orientation:portrait) {
+  #atom { width: 78%; }
 }

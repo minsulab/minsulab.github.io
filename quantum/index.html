@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080911">
+  <title>Quantum — 이중슬릿 실험 | MINSULAB</title>
+  <meta name="description" content="전자와 광자를 하나씩 쏘고, 경로를 측정하면 간섭무늬가 어떻게 달라지는지 살펴보세요.">
+  <link rel="icon" href="atom.svg">
+  <link rel="stylesheet" href="quantum.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="../" aria-label="MINSULAB 홈"><img src="atom.svg" alt="">Quantum<span>MINSULAB</span></a>
+  <div class="segments" id="modes" role="group" aria-label="실험 모드">
+    <button aria-pressed="true">체험 모드</button><button aria-pressed="false">연구 모드</button>
+  </div>
+  <button id="info" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> 원리 보기
+  </button>
+</header>
+<main>
+  <section class="experiment">
+    <div class="heading">
+      <div><div class="tag">EXPERIMENT 02</div><h1>이중슬릿 실험</h1></div>
+      <div class="counter"><span>누적 검출</span><strong id="count">0</strong> 개</div>
+    </div>
+    <div class="stage"><canvas id="apparatus" aria-label="왼쪽 입자원에서 슬릿을 거쳐 오른쪽 검출 스크린에 쌓이는 점과 위치별 분포"></canvas></div>
+    <div class="legend"><span>검출 분포</span><span>이론값</span><small id="scale"></small></div>
+    <div class="advanced probe">
+      <label for="position">스크린 위치 <output for="position" id="coordinate"></output></label>
+      <input id="position" type="range" min="0" max="159" value="80" aria-label="스크린의 세로 구간 선택">
+      <div id="reading"></div>
+    </div>
+    <div class="controls">
+      <button id="play"><svg viewBox="0 0 20 20"><path/></svg><span></span></button>
+      <button id="single"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><path d="M11 12h10m-5-5 5 5-5 5"/></svg>1개 발사</button>
+      <button id="clear" title="검출 기록 지우고 정지" aria-label="검출 기록 지우고 정지"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      <label class="rate"><span>발사 속도</span><select id="rate" aria-label="초당 발사 수">
+        <option value="1">1개/초</option><option value="10">10개/초</option><option value="100" selected>100개/초</option><option value="500">500개/초</option><option value="2000">2,000개/초</option>
+      </select></label>
+    </div>
+  </section>
+
+  <aside>
+    <div class="row"><h2><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>실험 설정</h2>
+      <button id="defaults">기본값 복원</button>
+    </div>
+    <div class="picks">
+      <div><h3>입자 종류</h3>
+        <div class="segments" role="group" aria-label="입자 종류" id="particles">
+          <button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M1 12Q6-2 12 12t11 0"/></svg>광자</button>
+          <button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>전자</button>
+        </div>
+      </div>
+      <div><h3>슬릿 개수</h3>
+        <div class="segments" role="group" aria-label="슬릿 개수" id="slits">
+          <button aria-pressed="false">1개</button><button aria-pressed="true">2개</button>
+        </div>
+      </div>
+    </div>
+    <div class="sliders">
+      <label>파장 <i>λ</i><output for="lambda"></output><input id="lambda" type="range" min="400" max="700" value="550" step="5"></label>
+      <label>슬릿 간격 <i>d</i><output for="spacing"></output><input id="spacing" type="range" min="50" max="150" step="5" value="100"></label>
+      <label class="advanced">슬릿 폭 <i>a</i><output for="width"></output><input id="width" type="range" min="12" max="30" value="20"></label>
+      <label class="advanced">스크린 거리 <i>L</i><output for="distance"></output><input id="distance" type="range" min="1" max="3" value="2" step="0.1"></label>
+    </div>
+    <div class="switches">
+      <label>경로 측정<input id="measure" type="checkbox" role="switch"></label>
+      <label>파동 표시<input id="waves" type="checkbox" role="switch" checked></label>
+    </div>
+    <p class="note">실험 조건을 바꾸면 검출 기록이 초기화됩니다.</p>
+  </aside>
+
+  <section class="insight">
+    <svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>
+    <div><h2 id="concept"></h2><p id="explain"></p>
+      <div class="advanced" id="math"></div>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="guide">
+  <form method="dialog"><button aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+  <div class="tag">QUANTUM</div><h2 id="guide">점이 모이면 왜 줄무늬가 될까요?</h2>
+  <h3>1. 입자 하나씩 관찰하기</h3>
+  <p>↺ 버튼으로 기록을 지우고 ‘1개 발사’를 눌러 보세요. 한 번에 한 점이 찍힙니다. 연속 발사하면 점들이 모여 밝고 어두운 띠를 만듭니다.</p>
+  <h3>2. 어느 슬릿을 지났는지 측정하기</h3>
+  <p>두 경로를 구별할 수 없으면 확률진폭이 더해져 간섭합니다. 경로 측정을 켜면 입자와 검출기가 상호작용해 두 경로가 완전히 구별된다고 가정합니다. 이때 간섭항이 사라지고 각 슬릿의 회절 분포가 더해집니다.</p>
+  <h3>3. 파장과 간격 바꾸기</h3>
+  <p>연구 모드에서 비교해 보세요. 파장 λ 또는 스크린 거리 L이 커지면 무늬 간격 λL/d가 넓어지고, 슬릿 간격 d가 커지면 좁아집니다. 전자의 λ는 드브로이 파장입니다.</p>
+  <h3>모형과 그래프 읽기</h3>
+  <p>균일하게 조명한 긴 슬릿을 가정한 1차원 원거리 회절 모형입니다. 점의 세로 위치는 보른 규칙에 따른 확률로 뽑고 가로 위치는 무작위로 펼쳐 표시합니다. 화면 안에 도착한 입자만 세며 총 투과율은 비교하지 않습니다.</p>
+  <p>하늘색 막대는 검출 비율, 보라색 선은 같은 구간의 이론 확률입니다. 구간은 160개이며 두 분포는 공통 눈금으로 자동 조절됩니다. 점은 최근 30,000개까지 표시하고 막대와 누적 수에는 전체 기록을 사용합니다.</p>
+  <p>파동, 색, 시간, 장치 크기는 설명용입니다. 애니메이션은 실제 입자의 궤적이나 시간에 따른 파동함수의 수치해가 아닙니다.</p>
+</dialog>
+</body>
+</html>

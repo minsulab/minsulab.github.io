@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07090f">
-  <meta name="description" content="민수의 작은 실험실 MINSULAB. 유체 시뮬레이터 Fluid에서 손끝으로 색을 섞고 소용돌이를 만들어 보세요.">
+  <meta name="description" content="민수의 작은 실험실 MINSULAB. 유체 시뮬레이터 Fluid와 이중슬릿 실험 Quantum을 만나 보세요.">
   <title>MINSULAB — 민수의 작은 실험실</title>
   <link rel="icon" href="orbit.svg">
   <link rel="stylesheet" href="lab.css">
@@ -23,16 +23,10 @@
     </nav>
   </header>
   <main>
-    <div class="intro">
+    <h1>민수의 작은 실험실</h1>
+    <a class="experiment fluid" href="fluid/">
       <div class="eyebrow">EXPERIMENT 01</div>
-      <h1>Fluid</h1>
-      <h2>유체 시뮬레이터</h2>
-      <p>화면을 드래그해 색을 섞고<br>나만의 소용돌이를 만들어 보세요.</p>
-      <a class="launch" href="fluid/">실험 시작하기
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </a>
-    </div>
-    <a class="scene" href="fluid/" aria-label="Fluid 유체 시뮬레이터 열기" tabindex="-1">
+      <div class="scene" aria-hidden="true">
       <svg class="orbit" viewBox="-360 -280 720 560" aria-hidden="true">
         <g transform="rotate(-24)">
           <ellipse rx="338" ry="116"/>
@@ -47,6 +41,21 @@
           <circle cx="178" cy="98.6" r="3"/>
         </g>
       </svg>
+      </div>
+      <div class="caption">
+        <div><h2>Fluid</h2><p>유체 시뮬레이터</p></div>
+        <span class="launch">실험 시작하기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      </div>
+    </a>
+    <a class="experiment quantum" href="quantum/">
+      <div class="eyebrow">EXPERIMENT 02</div>
+      <div class="scene" aria-hidden="true">
+        <canvas id="atom"></canvas>
+      </div>
+      <div class="caption">
+        <div><h2>Quantum</h2><p>양자역학 · 이중슬릿 실험</p></div>
+        <span class="launch">실험 시작하기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      </div>
     </a>
   </main>
   <footer>
@@ -61,8 +70,8 @@
     <img src="orbit.svg" width="48" height="48" alt="">
     <h2 id="title">민수의 작은 실험실</h2>
     <p>MINSULAB은 브라우저에서 직접 만지고 움직여 보며 물리 현상을 탐구하는 공간입니다.</p>
-    <p>첫 번째 실험인 Fluid에서는 손가락이나 마우스로 잉크의 흐름을 바꿀 수 있어요. 설정에서 점성을 높이면 소용돌이가 어떻게 달라지는지 살펴보세요.</p>
-    <a class="launch" href="fluid/">Fluid 시작하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <p>Fluid에서는 손끝으로 잉크를 섞어 소용돌이를 만들어 보세요. Quantum에서는 입자를 하나씩 쏘고 두 슬릿을 지나는 경로를 측정해 간섭무늬가 어떻게 달라지는지 알아볼 수 있습니다.</p>
+    <div class="links"><a href="fluid/">Fluid ↗</a><a href="quantum/">Quantum ↗</a></div>
   </dialog>
 </body>
 </html>
