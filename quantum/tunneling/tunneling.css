@@ -1,0 +1,85 @@
+.stage { min-height: clamp(285px, 39vh, 520px); }
+.research canvas { cursor: default; }
+.chart { position: relative; height: 150px; margin-top: 12px; }
+.insight > div { flex: 1; min-width: 0; }
+#presets button { font-size: 13px; padding: 0 3px; }
+.key, .result, .timeline { margin: 0 var(--pad); }
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 13px;
+  color: #c6c9e2;
+  padding: 4px 0 16px;
+}
+.key span::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  width: 14px;
+  height: 3px;
+  vertical-align: middle;
+  border-radius: 4px;
+  background: var(--purple);
+}
+.key span:nth-child(2)::before { background: var(--cyan); }
+.key span:last-child::before { background: #ffc27c; }
+.result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 14px;
+  color: #dbddee;
+  padding-top: 12px;
+  border-top: var(--line);
+}
+.result div:nth-child(2) { text-align: right; }
+.result b { color: var(--purple); font-size: 20px; margin-left: 5px; font-variant-numeric: tabular-nums; }
+#transmitted { color: var(--cyan); }
+.bar {
+  grid-column: 1/-1;
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(to left, var(--cyan) var(--t), var(--purple) var(--t));
+}
+.timeline { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; padding-block: 10px; }
+#seek { flex: 1; }
+#seek::-webkit-slider-thumb { width: 13px; height: 13px; }
+.controls { padding-block: 14px; }
+@media(max-width:650px), (max-height:520px) {
+  .stage { min-height: 225px; }
+  .key { font-size: 11px; gap: 12px; padding-block: 0 10px; }
+  .result { font-size: 12px; padding-top: 8px; }
+  .result b { font-size: 16px; margin-left: 2px; }
+  .timeline { padding-block: 3px; font-size: 12px; }
+  .controls { padding-block: 9px; }
+  #restart { flex: 1; }
+  #play svg { display: block; }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .stage { min-height: 165px; }
+  #restart { flex: none; }
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:660px) {
+  .experiment {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 134px;
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .controls {
+    flex-direction: column;
+    justify-content: center;
+    grid-column: 2;
+    grid-row: 1/5;
+    padding: 10px;
+    border-top: none;
+    border-left: var(--line);
+  }
+  .controls > *, select { width: 100%; }
+  .stage { min-height: 154px; }
+  .key { display: none; }
+  .result { padding-top: 4px; gap: 3px; }
+  .timeline { padding-block: 0; }
+}
