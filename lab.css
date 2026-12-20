@@ -57,7 +57,24 @@ main {
   align-content: center;
   padding: 16px 0 32px;
 }
-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(26px, 3.45vw, 56px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+h1 span:first-child {
+  color: var(--mint);
+  background: linear-gradient(105deg, var(--mint) 10%, #87ceff 52%, #c3a4ff 94%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h1 span:last-child { display: inline-block; }
 .experiment {
   --accent: var(--mint);
   --glow: #0d607344;
@@ -69,7 +86,7 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
   border-radius: 30px;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 45%,var(--glow),transparent 68%), #0c0f18;
-  padding: clamp(26px,2.8vw,48px);
+  padding: clamp(24px,2.3vw,42px);
   transition: border-color .3s, transform .3s;
 }
 .quantum { --accent: #c3a4ff; --glow: #5322b750; background-color: #100e1c; }
@@ -102,7 +119,7 @@ p { margin: 8px 0 0; color: #bdc1d4; font-size: clamp(16px,1.2vw,21px); letter-s
   align-self: center;
   display: grid;
   place-items: center;
-  width: min(108%, 60vh);
+  width: min(108%, 49vh);
   aspect-ratio: 1.26;
 }
 .scene::after { content: ""; position: absolute; inset: -6% -2%; background: url(stars.svg) center / 100% 100%; z-index: -1; }
@@ -167,7 +184,9 @@ dialog p { font-size: 16px; }
   .github span { display: none; }
   main { grid-template-columns: 1fr; padding: 6px 0 20px; gap: 16px; }
   .experiment { padding: clamp(19px, 4vw, 34px); border-radius: 22px; }
-  .scene { width: min(100%, 34svh); margin: -10px 0 -20px; }
+  h1 { font-size: clamp(26px, 7.4vw, 42px); margin-bottom: 6px; }
+  h1 span:last-child { display: block; }
+  .scene { width: min(100%, 29svh); margin: -10px 0 -20px; }
   .eyebrow { font-size: 10px; gap: 8px; }
   .eyebrow::before { width: 18px; }
   h2 { font-size: clamp(36px,8vw,56px); }
@@ -180,9 +199,10 @@ dialog p { font-size: 16px; }
   header { height: 52px; }
   .logo { font-size: 18px; }
   .logo img { width: 34px; height: 34px; }
-  main { padding: 5px 0 10px; }
+  main { padding: 5px 0 10px; row-gap: 12px; }
+  h1 { font-size: min(4vw, 7vh); }
   .experiment { padding: 16px; border-radius: 18px; }
-  .scene { width: min(98%, 56vh); margin: -12px 0 -22px; }
+  .scene { width: min(98%, 46vh); margin: -12px 0 -22px; }
   .eyebrow { font-size: 10px; }
   h2 { font-size: 32px; }
   p { font-size: 13px; margin-top: 3px; }
@@ -192,7 +212,8 @@ dialog p { font-size: 16px; }
 @media(max-height:710px) and (orientation:portrait) {
   header { height: 58px; }
   .experiment { padding: 14px 18px; }
-  .scene { width: 31svh; margin-block: -6px -18px; }
+  h1 { font-size: 24px; }
+  .scene { width: 25svh; margin-block: -6px -18px; }
   footer { height: 46px; }
   main { gap: 12px; padding: 2px 0 12px; }
   h2 { font-size: 30px; }
